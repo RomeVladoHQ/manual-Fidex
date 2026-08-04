@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Manual de uso de Fidex: guia para duenos de negocio y para clientes.">
+<title>Fidex — Manual de uso</title>
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fidex — Manual de uso">
+<meta property="og:description" content="Dos guías en un mismo documento: una para quien atiende el negocio y otra para quien acumula y canjea.">
+<meta property="og:locale" content="es_AR">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1F0EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F46839'/%3E%3Cpath d='M11 23V9h10M11 16h7' stroke='%23FFF' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+<script>
+  /* El tema se aplica antes de pintar para que no haya destello al cargar. */
+  (function () {
+    try {
+      var t = localStorage.getItem('fidex-manual-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink:      #191614;
+    --ink-soft: #6B645D;
+    --ground:   #F1F0EC;
+    --surface:  #FFFFFF;
+    --line:     #DEDAD3;
+    --line-soft:#E9E5DF;
+    --accent:   #F46839;
+    --accent-ink:#B8431B;
+    --accent-wash:#FBE7DE;
+
+    /* Sombras tintadas con el marrón del papel, nunca negro puro */
+    --shadow:    0 1px 2px rgba(25,22,20,.04), 0 8px 24px -12px rgba(25,22,20,.14);
+    --shadow-lg: 0 20px 50px -20px rgba(25,22,20,.28);
+    --grain-op:  .030;
+
+    --sans: 'Satoshi', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+    --step: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+    --measure: 66ch;
+
+    --ease: cubic-bezier(.32,.72,0,1);
+
+    /* Escala de z-index */
+    --z-grain: 1;
+    --z-switch: 20;
+    --z-float: 30;
+    --z-progress: 40;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink:      #EFEBE6;
+      --ink-soft: #A29A92;
+      --ground:   #121110;
+      --surface:  #1C1A18;
+      --line:     #302C29;
+      --line-soft:#262320;
+      --accent:   #FF7B4D;
+      --accent-ink:#FFA582;
+      --accent-wash:#2E1B12;
+      --shadow:   0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+      --shadow-lg:0 20px 50px -20px rgba(0,0,0,.8);
+      --grain-op: .045;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink:#EFEBE6; --ink-soft:#A29A92; --ground:#121110; --surface:#1C1A18;
+    --line:#302C29; --line-soft:#262320; --accent:#FF7B4D; --accent-ink:#FFA582; --accent-wash:#2E1B12;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+    --shadow-lg:0 20px 50px -20px rgba(0,0,0,.8);
+    --grain-op:.045;
+  }
+  :root[data-theme="light"] {
+    --ink:#191614; --ink-soft:#6B645D; --ground:#F1F0EC; --surface:#FFFFFF;
+    --line:#DEDAD3; --line-soft:#E9E5DF; --accent:#F46839; --accent-ink:#B8431B; --accent-wash:#FBE7DE;
+    --shadow:0 1px 2px rgba(25,22,20,.04), 0 8px 24px -12px rgba(25,22,20,.14);
+    --shadow-lg:0 20px 50px -20px rgba(25,22,20,.28);
+    --grain-op:.030;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Grano fijo: el papel plano se siente estéril sin él */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: var(--z-grain);
+    opacity: var(--grain-op);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--step); position: relative; z-index: 2; }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: #fff;
+    padding: .7rem 1.1rem; font-family: var(--mono);
+    font-size: .74rem; letter-spacing: .08em; text-transform: uppercase;
+    z-index: 99; text-decoration: none;
+  }
+  .skip-link:focus { left: 0; }
+
+  /* ── Barra de progreso de lectura ─────────────────────── */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0;
+    background: var(--accent);
+    z-index: var(--z-progress);
+    transition: width .1s linear;
+  }
+
+  /* ── Masthead ─────────────────────────────────────────── */
+  .masthead { padding: clamp(2.5rem, 6vw, 4.5rem) 0 1.75rem; }
+  .brandline {
+    display: flex; align-items: baseline; gap: 0.7rem;
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .brandline b { color: var(--accent); font-weight: 700; letter-spacing: 0.1em; }
+  .masthead h1 {
+    font-family: var(--serif);
+    margin: 0.8rem 0 0;
+    font-size: clamp(2.5rem, 1.2rem + 4.8vw, 4.25rem);
+    font-weight: 600; letter-spacing: -0.025em; line-height: 1.02;
+    font-variation-settings: 'opsz' 144, 'SOFT' 0;
+    text-wrap: balance;
+  }
+  .lede {
+    margin: 1.1rem 0 0; max-width: var(--measure);
+    font-size: 1.08rem; color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  /* ── Switch de audiencia ──────────────────────────────── */
+  .switch {
+    position: sticky; top: 0; z-index: var(--z-switch);
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    padding: 1.05rem 0 .95rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: clamp(2rem, 5vw, 3.25rem);
+    transition: box-shadow .3s var(--ease), border-color .3s var(--ease);
+  }
+  .switch.is-stuck { box-shadow: 0 10px 26px -20px rgba(25,22,20,.5); }
+  @supports not (background: color-mix(in srgb, red 50%, transparent)) {
+    .switch { background: var(--ground); }
+  }
+  .switch-inner {
+    display: flex; gap: 0.4rem; flex-wrap: wrap;
+    align-items: center; justify-content: space-between;
+  }
+  .switch-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .switch button {
+    appearance: none; cursor: pointer;
+    font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.09em;
+    text-transform: uppercase; font-weight: 600;
+    padding: 0.62rem 1.05rem;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    transition: color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease), transform .18s var(--ease);
+  }
+  .switch button:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .switch button:active { transform: scale(.98); }
+  .switch button[aria-pressed="true"] {
+    color: var(--ground); background: var(--ink); border-color: var(--ink);
+  }
+  .switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Selector de tema — tres estados, no un interruptor sol/luna */
+  .theme {
+    display: flex; gap: 0; border: 1px solid var(--line); border-radius: 2px;
+    overflow: hidden; flex: none;
+  }
+  .theme button {
+    border: none; border-radius: 0; padding: 0.5rem 0.62rem;
+    display: grid; place-items: center;
+    border-left: 1px solid var(--line);
+  }
+  .theme button:first-child { border-left: none; }
+  .theme button svg { width: 15px; height: 15px; display: block; }
+  .theme button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+  .theme-label {
+    font-family: var(--mono); font-size: .62rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-soft);
+    margin-right: .55rem; align-self: center;
+  }
+  .theme-wrap { display: flex; align-items: center; }
+
+  /* ── Columnas ─────────────────────────────────────────── */
+  .cols { display: block; }
+  @media (min-width: 900px) {
+    .cols { display: grid; grid-template-columns: 200px 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  }
+
+  .toc { display: none; }
+  @media (min-width: 900px) {
+    .toc { display: block; position: sticky; top: 5.5rem; }
+  }
+  .toc-label {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-soft);
+    padding-bottom: 0.7rem; border-bottom: 1px solid var(--line);
+  }
+  .toc ol { list-style: none; margin: 0.8rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+  .toc a {
+    display: flex; gap: 0.6rem; align-items: baseline;
+    color: var(--ink-soft); text-decoration: none;
+    font-size: 0.87rem; line-height: 1.4; padding: 0.32rem 0.5rem 0.32rem 0.6rem;
+    border-radius: 2px;
+    border-left: 2px solid transparent;
+    margin-left: -0.6rem;
+    transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+  }
+  .toc a:hover { color: var(--accent); }
+  .toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toc a span { font-family: var(--mono); font-size: 0.72rem; opacity: 0.6; }
+  /* Sección en pantalla */
+  .toc a.is-current {
+    color: var(--ink); border-left-color: var(--accent);
+    background: var(--accent-wash); font-weight: 500;
+  }
+  .toc a.is-current span { opacity: 1; color: var(--accent-ink); }
+
+  /* ── Índice desplegable en móvil ──────────────────────── */
+  .toc-m {
+    margin: 0 0 2rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  @media (min-width: 900px) { .toc-m { display: none; } }
+  .toc-m summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 0.85rem 1rem;
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .toc-m summary::-webkit-details-marker { display: none; }
+  .toc-m summary svg { width: 14px; height: 14px; flex: none; transition: transform .3s var(--ease); }
+  .toc-m[open] summary svg { transform: rotate(180deg); }
+  .toc-m ol { list-style: none; margin: 0; padding: 0 1rem 0.9rem; display: flex; flex-direction: column; gap: 0.1rem; }
+  .toc-m a {
+    display: flex; gap: 0.6rem; align-items: baseline;
+    color: var(--ink-soft); text-decoration: none;
+    font-size: 0.92rem; padding: 0.42rem 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .toc-m li:last-child a { border-bottom: none; }
+  .toc-m a span { font-family: var(--mono); font-size: 0.74rem; opacity: 0.6; }
+
+  /* ── Secciones ────────────────────────────────────────── */
+  .part { display: none; }
+  .part.is-on { display: block; }
+
+  .sec { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); scroll-margin-top: 6rem; }
+  .sec + .sec { border-top: 1px solid var(--line); padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: 0.65rem;
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.13em;
+    text-transform: uppercase; color: var(--accent-ink);
+    margin-bottom: 0.6rem;
+  }
+  .eyebrow i {
+    font-style: normal; display: inline-block;
+    width: 1.6rem; height: 1px; background: var(--accent); opacity: 0.55;
+  }
+
+  .sec h2 {
+    font-family: var(--serif);
+    margin: 0 0 0.7rem;
+    font-size: clamp(1.65rem, 1rem + 1.8vw, 2.2rem);
+    font-weight: 600; letter-spacing: -0.018em; line-height: 1.14;
+    font-variation-settings: 'opsz' 100;
+    text-wrap: balance;
+  }
+  .sec > p { max-width: var(--measure); margin: 0 0 1.2rem; text-wrap: pretty; }
+  .sec h3 {
+    margin: 2rem 0 0.6rem;
+    font-size: 1.04rem; font-weight: 700; letter-spacing: -0.012em;
+  }
+
+  /* ── Código / chips ───────────────────────────────────── */
+  code {
+    font-family: var(--mono); font-size: 0.82em; font-weight: 500;
+    background: var(--accent-wash); color: var(--accent-ink);
+    padding: 0.14em 0.44em; border-radius: 2px;
+    white-space: nowrap;
+  }
+  .ui {
+    font-family: var(--mono); font-size: 0.8em; font-weight: 500;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 0 var(--line);
+    padding: 0.14em 0.46em; border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── Pasos ────────────────────────────────────────────── */
+  ol.steps {
+    counter-reset: s; list-style: none;
+    margin: 0 0 1.4rem; padding: 0 0 0 1.6rem;
+    border-left: 2px solid var(--line);
+    display: flex; flex-direction: column; gap: 1.05rem;
+    max-width: var(--measure);
+  }
+  ol.steps li { counter-increment: s; position: relative; text-wrap: pretty; }
+  ol.steps li::before {
+    content: counter(s);
+    position: absolute; left: -2.42rem; top: 0.16rem;
+    width: 1.45rem; height: 1.45rem;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #fff; background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--ground);
+  }
+  ol.steps strong { font-weight: 700; }
+
+  /* ── Listas simples ───────────────────────────────────── */
+  ul.plain {
+    list-style: none; margin: 0 0 1.3rem; padding: 0;
+    display: flex; flex-direction: column; gap: 0.55rem;
+    max-width: var(--measure);
+  }
+  ul.plain li { display: flex; gap: 0.75rem; text-wrap: pretty; }
+  ul.plain li::before {
+    content: ""; flex: none;
+    width: 5px; height: 5px; margin-top: 0.68rem;
+    background: var(--accent); border-radius: 50%;
+  }
+
+  /* ── Cards de pantalla ────────────────────────────────── */
+  .screens { display: grid; gap: 0.9rem; margin: 0 0 1.4rem; }
+  @media (min-width: 640px) { .screens { grid-template-columns: 1fr 1fr; } }
+  .screen {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1.1rem 1.2rem 1.2rem;
+    position: relative;
+    transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  /* Filete de acento que se dibuja al pasar por encima */
+  .screen::before {
+    content: ""; position: absolute; top: -1px; left: -1px; width: 0; height: 2px;
+    background: var(--accent);
+    transition: width .35s var(--ease);
+  }
+  .screen:hover { border-color: var(--ink-soft); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .screen:hover::before { width: calc(100% + 2px); }
+  .screen h4 {
+    margin: 0 0 0.45rem;
+    font-size: 0.96rem; font-weight: 700; letter-spacing: -0.012em;
+  }
+  .screen p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55; text-wrap: pretty; }
+
+  /* ── Nota ─────────────────────────────────────────────── */
+  .note {
+    max-width: var(--measure);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    padding: 0.95rem 1.15rem;
+    margin: 1.4rem 0;
+    font-size: 0.93rem;
+    text-wrap: pretty;
+  }
+  .note b { font-weight: 700; }
+
+  /* ── Tabla ────────────────────────────────────────────── */
+  .tablewrap { overflow-x: auto; margin: 0 0 1.4rem; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.78rem 0.95rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  th {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.13em;
+    text-transform: uppercase; color: var(--ink-soft); font-weight: 600;
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--ground) 45%, var(--surface));
+  }
+  tbody tr { transition: background .2s var(--ease); }
+  tbody tr:hover { background: color-mix(in srgb, var(--accent-wash) 45%, transparent); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+
+  /* ── Volver arriba ────────────────────────────────────── */
+  .totop {
+    position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem);
+    z-index: var(--z-float);
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--ground);
+    border: none; border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s var(--ease);
+  }
+  .totop.is-on { opacity: 1; visibility: visible; transform: translateY(0); }
+  .totop:hover { background: var(--accent); color: #fff; }
+  .totop svg { width: 17px; height: 17px; }
+
+  /* ── Pie ──────────────────────────────────────────────── */
+  footer {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    border-top: 1px solid var(--line);
+    padding: 1.5rem 0 3rem;
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  @media print {
+    .switch, .toc, .toc-m, .totop, .progress, .skip-link { display: none !important; }
+    .part { display: block !important; }
+    .cols { display: block; }
+    body { background: #fff; color: #000; }
+    body::after { display: none; }
+    .sec { break-inside: avoid; }
+    .screen, .note, .tablewrap { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="brandline"><b>Fidex</b> <span>Manual de uso</span></div>
+    <h1>Cómo funciona tu programa de puntos</h1>
+    <p class="lede">
+      Dos guías en un mismo documento: una para quien atiende el negocio y otra para
+      quien acumula y canjea. Elegí de qué lado del mostrador estás.
+    </p>
+  </header>
+</div>
+
+<div class="switch" id="switch">
+  <div class="wrap switch-inner">
+    <div class="switch-group">
+      <button type="button" data-part="negocio" aria-pressed="true">Para el negocio</button>
+      <button type="button" data-part="cliente" aria-pressed="false">Para tus clientes</button>
+    </div>
+    <div class="theme-wrap">
+      <span class="theme-label">Tema</span>
+      <div class="theme" role="group" aria-label="Tema de la página">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="Tema claro" title="Claro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" data-theme-set="auto" aria-pressed="true" aria-label="Seguir el sistema" title="Automático">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 21h7M12 17v4"/></svg>
+        </button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Tema oscuro" title="Oscuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.2 8.2 0 1110.5 4a6.5 6.5 0 009.5 9.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cols">
+
+    <!-- ── Índice ────────────────────────────────────── -->
+    <nav class="toc" aria-label="Índice">
+      <div class="toc-label">En esta guía</div>
+      <ol data-toc="negocio">
+        <li><a href="#n1"><span>01</span> Entrar al panel</a></li>
+        <li><a href="#n2"><span>02</span> El tablero</a></li>
+        <li><a href="#n3"><span>03</span> Cargar puntos</a></li>
+        <li><a href="#n4"><span>04</span> Clientes</a></li>
+        <li><a href="#n5"><span>05</span> Recompensas</a></li>
+        <li><a href="#n6"><span>06</span> Canjes</a></li>
+        <li><a href="#n7"><span>07</span> Validar en caja</a></li>
+        <li><a href="#n8"><span>08</span> Encuestas</a></li>
+        <li><a href="#n9"><span>09</span> Configuración</a></li>
+      </ol>
+      <ol data-toc="cliente" hidden>
+        <li><a href="#c1"><span>01</span> Crear tu cuenta</a></li>
+        <li><a href="#c2"><span>02</span> Inicio</a></li>
+        <li><a href="#c3"><span>03</span> Canjear un premio</a></li>
+        <li><a href="#c4"><span>04</span> Historial</a></li>
+        <li><a href="#c5"><span>05</span> Perfil y QR</a></li>
+        <li><a href="#c6"><span>06</span> Encuestas</a></li>
+        <li><a href="#c7"><span>07</span> Dudas frecuentes</a></li>
+      </ol>
+    </nav>
+
+    <main id="contenido">
+
+      <!-- Índice desplegable, sólo en pantallas chicas -->
+      <details class="toc-m">
+        <summary>
+          En esta guía
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <ol data-toc="negocio">
+          <li><a href="#n1"><span>01</span> Entrar al panel</a></li>
+          <li><a href="#n2"><span>02</span> El tablero</a></li>
+          <li><a href="#n3"><span>03</span> Cargar puntos</a></li>
+          <li><a href="#n4"><span>04</span> Clientes</a></li>
+          <li><a href="#n5"><span>05</span> Recompensas</a></li>
+          <li><a href="#n6"><span>06</span> Canjes</a></li>
+          <li><a href="#n7"><span>07</span> Validar en caja</a></li>
+          <li><a href="#n8"><span>08</span> Encuestas</a></li>
+          <li><a href="#n9"><span>09</span> Configuración</a></li>
+        </ol>
+        <ol data-toc="cliente" hidden>
+          <li><a href="#c1"><span>01</span> Crear tu cuenta</a></li>
+          <li><a href="#c2"><span>02</span> Inicio</a></li>
+          <li><a href="#c3"><span>03</span> Canjear un premio</a></li>
+          <li><a href="#c4"><span>04</span> Historial</a></li>
+          <li><a href="#c5"><span>05</span> Perfil y QR</a></li>
+          <li><a href="#c6"><span>06</span> Encuestas</a></li>
+          <li><a href="#c7"><span>07</span> Dudas frecuentes</a></li>
+        </ol>
+      </details>
+
+      <!-- ══ NEGOCIO ═══════════════════════════════════ -->
+      <div class="part is-on" data-part="negocio">
+
+        <section class="sec" id="n1">
+          <div class="eyebrow"><i></i> 01 — Acceso</div>
+          <h2>Entrar al panel</h2>
+          <p>
+            Tu negocio tiene su propia dirección dentro de Fidex.
+          </p>
+          <p>
+            Ingresás con el email y la contraseña de administrador.
+          </p>
+          <div class="note">
+            <b>Es tu espacio propio.</b> Los clientes, puntos y recompensas de tu negocio no se
+            mezclan con los de ningún otro comercio que use Fidex.
+          </div>
+        </section>
+
+        <section class="sec" id="n2">
+          <div class="eyebrow"><i></i> 02 — Panorama</div>
+          <h2>El tablero</h2>
+          <p>Es lo primero que ves al entrar. De un vistazo tenés el estado del programa:</p>
+          <div class="screens">
+            <div class="screen">
+              <h4>Clientes registrados</h4>
+              <p>Cuánta gente se sumó a tu programa hasta hoy.</p>
+            </div>
+            <div class="screen">
+              <h4>Recompensas activas</h4>
+              <p>Premios disponibles para canjear en este momento.</p>
+            </div>
+            <div class="screen">
+              <h4>Canjes realizados</h4>
+              <p>Todos los premios que ya entregaste.</p>
+            </div>
+            <div class="screen">
+              <h4>Puntos en circulación</h4>
+              <p>El saldo total que tus clientes tienen sin gastar.</p>
+            </div>
+          </div>
+          <p>
+            Más abajo aparecen los últimos canjes y los clientes que se registraron
+            recientemente, para que veas el movimiento del día sin entrar a cada sección.
+          </p>
+        </section>
+
+        <section class="sec" id="n3">
+          <div class="eyebrow"><i></i> 03 — Operación diaria</div>
+          <h2>Cargar puntos a un cliente</h2>
+          <p>
+            Es la acción que más vas a repetir. Está en <span class="ui">Asignar Puntos</span>.
+          </p>
+          <ol class="steps">
+            <li><strong>Buscá al cliente</strong> por su nombre o por su ID. El ID son cuatro
+              caracteres tipo <code>A123</code> y el cliente lo tiene siempre visible en la
+              pantalla de inicio de su celular.</li>
+            <li><strong>Elegilo de la lista</strong> de resultados.</li>
+            <li><strong>Cargá el monto gastado</strong> en pesos. Fidex calcula solo cuántos
+              puntos corresponden, según lo que hayas definido en Configuración.</li>
+            <li><strong>Escribí el motivo</strong> — por ejemplo “Compra en mostrador”. Queda
+              guardado en el historial del cliente, así que sirve para aclarar dudas después.</li>
+            <li><strong>Confirmá.</strong> Los puntos se acreditan al instante y el cliente los
+              ve al refrescar su pantalla.</li>
+          </ol>
+          <div class="note">
+            <b>¿Te equivocaste en el monto?</b> Podés cargar puntos negativos para corregir.
+            Escribí un motivo claro, porque el cliente ve todos los movimientos en su historial.
+          </div>
+        </section>
+
+        <section class="sec" id="n4">
+          <div class="eyebrow"><i></i> 04 — Tu base</div>
+          <h2>Clientes</h2>
+          <p>
+            El listado completo de quienes se sumaron, con buscador por nombre. Desde la ficha
+            de cada uno podés:
+          </p>
+          <ul class="plain">
+            <li>Ver su historial de puntos completo, movimiento por movimiento</li>
+            <li>Editar sus datos si se registró con algo mal escrito</li>
+            <li>Consultar sus canjes anteriores</li>
+          </ul>
+          <p>
+            También podés dar de alta a alguien a mano con <span class="ui">Nuevo cliente</span>,
+            útil para quien no quiere registrarse desde el celular en el momento.
+          </p>
+        </section>
+
+        <section class="sec" id="n5">
+          <div class="eyebrow"><i></i> 05 — Tu catálogo</div>
+          <h2>Recompensas</h2>
+          <p>Los premios que tus clientes pueden canjear. Al crear una definís:</p>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>Campo</th><th>Para qué sirve</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Nombre</td><td>Cómo lo ve el cliente en su catálogo. Corto y claro.</td></tr>
+                <tr><td>Descripción</td><td>Condiciones o detalles: tamaño, sabor, si aplica solo ciertos días.</td></tr>
+                <tr><td>Imagen</td><td>Arrastrá la foto al recuadro o hacé clic en cualquier parte de él. Se recomienda 800×600.</td></tr>
+                <tr><td>Puntos</td><td>Cuántos puntos cuesta canjearlo.</td></tr>
+                <tr><td>Stock</td><td>Cuántas veces se puede canjear en total. Al llegar a 0 aparece como agotada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Las recompensas se editan y se eliminan en cualquier momento. Si querés sacar una de
+            circulación sin perderla, bajale el stock a cero.
+          </p>
+        </section>
+
+        <section class="sec" id="n6">
+          <div class="eyebrow"><i></i> 06 — Seguimiento</div>
+          <h2>Canjes</h2>
+          <p>
+            Todos los premios que pidieron tus clientes, con dos filtros para encontrar lo que
+            buscás: por recompensa y por estado.
+          </p>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>Estado</th><th>Qué significa</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Pendiente</td><td>El cliente ya gastó sus puntos pero todavía no retiró el premio.</td></tr>
+                <tr><td>Completado</td><td>Se lo entregaste. El código queda usado.</td></tr>
+                <tr><td>Cancelado</td><td>No se concretó.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Los pendientes tienen los botones <span class="ui">Completar</span> y
+            <span class="ui">Cancelar</span>. Normalmente no vas a necesitar entrar acá para
+            entregar un premio: se hace más rápido desde la pantalla de validación.
+          </p>
+        </section>
+
+        <section class="sec" id="n7">
+          <div class="eyebrow"><i></i> 07 — En el mostrador</div>
+          <h2>Validar un código en caja</h2>
+          <p>
+            Cuando un cliente viene a retirar su premio, trae un código de siete caracteres.
+            Entrá a <span class="ui">Verificar Código de Canje</span>.
+          </p>
+          <ol class="steps">
+            <li><strong>Pedile el código</strong> — tiene el formato <code>ABC1234</code> y lo
+              tiene en su pantalla, también en su historial por si cerró la app.</li>
+            <li><strong>Ingresalo</strong> en el buscador.</li>
+            <li><strong>Verificá los datos</strong> que aparecen: nombre del cliente y qué
+              recompensa pidió.</li>
+            <li><strong>Confirmá la entrega.</strong> El canje pasa a completado y ese código
+              queda inutilizable, así nadie lo usa dos veces.</li>
+          </ol>
+          <div class="note">
+            <b>Si el código no aparece</b>, puede estar mal tipeado, ya haber sido usado o
+            pertenecer a otro negocio. Pedile al cliente que te muestre la pantalla.
+          </div>
+        </section>
+
+        <section class="sec" id="n8">
+          <div class="eyebrow"><i></i> 08 — Escuchar</div>
+          <h2>Encuestas</h2>
+          <p>
+            Una forma de preguntarle algo a tus clientes y premiarlos por responder. Los puntos
+            que ofrecés hacen que la participación sea mucho más alta que en una encuesta común.
+          </p>
+          <h3>Crear una</h3>
+          <p>
+            Ponés título, una descripción breve, cuántos puntos otorga y las preguntas que
+            quieras. Hay tres formatos:
+          </p>
+          <div class="screens">
+            <div class="screen">
+              <h4>Respuesta abierta</h4>
+              <p>El cliente escribe lo que quiera. Ideal para sugerencias y comentarios.</p>
+            </div>
+            <div class="screen">
+              <h4>Opción única</h4>
+              <p>Elige una de las opciones que definas. Fácil de medir después.</p>
+            </div>
+            <div class="screen">
+              <h4>Puntaje del 1 al 5</h4>
+              <p>Para satisfacción, calidad o atención. Te da un promedio.</p>
+            </div>
+          </div>
+          <h3>Ver los resultados</h3>
+          <p>
+            Entrá a la encuesta y vas a ver cuánta gente respondió, cuántos puntos entregaste en
+            total, el porcentaje de cada opción, los promedios de las preguntas de puntaje y
+            todas las respuestas escritas con el nombre de quién las dejó.
+          </p>
+          <div class="note">
+            <b>Cada persona responde una sola vez</b> y cobra los puntos una sola vez. Si pausás
+            una encuesta deja de aparecerles, pero las respuestas que ya tenés se conservan.
+            Si la eliminás se pierden las respuestas, aunque los puntos que ya entregaste
+            <b>no</b> se le descuentan a nadie.
+          </div>
+        </section>
+
+        <section class="sec" id="n9">
+          <div class="eyebrow"><i></i> 09 — Reglas del juego</div>
+          <h2>Configuración</h2>
+          <p>Acá definís cómo se traducen las compras en puntos.</p>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>Ajuste</th><th>Qué hace</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Puntos por peso</td>
+                  <td>Cuántos puntos gana el cliente por cada peso gastado. Si ponés
+                      <code>0.1</code>, una compra de $1.000 le da 100 puntos.</td>
+                </tr>
+                <tr>
+                  <td>Monto mínimo</td>
+                  <td>Debajo de ese monto la compra no suma puntos. Dejalo en
+                      <code>0</code> si querés que todo sume.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <b>Pensá los dos números juntos con tus recompensas.</b> Si un café gratis cuesta
+            3.000 puntos y das 0,1 punto por peso, el cliente necesita gastar $30.000 para
+            ganárselo. Ajustá hasta que el premio se sienta alcanzable pero valioso.
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ══ CLIENTE ═══════════════════════════════════ -->
+      <div class="part" data-part="cliente">
+
+        <section class="sec" id="c1">
+          <div class="eyebrow"><i></i> 01 — Primeros pasos</div>
+          <h2>Crear tu cuenta</h2>
+          <p>
+            Entrá al link que te pasó el local y tocá <span class="ui">Registrate</span>.
+            Te pide nombre, email, teléfono y una contraseña. También podés sumar tu
+            cumpleaños y tu Instagram, por si el negocio prepara algo especial.
+          </p>
+          <p>
+            Listo: ya tenés tu cuenta y tu ID de cliente. No hace falta instalar nada, funciona
+            desde el navegador del celular.
+          </p>
+          <h3>Si olvidaste la contraseña</h3>
+          <ol class="steps">
+            <li>En la pantalla de ingreso tocá <span class="ui">¿Olvidaste tu contraseña?</span></li>
+            <li>Escribí tu email y esperá el correo. Si no llega, revisá spam.</li>
+            <li>Abrí el enlace del mail — vale por <strong>2 horas</strong> — y elegí una
+              contraseña nueva de al menos 6 caracteres.</li>
+          </ol>
+        </section>
+
+        <section class="sec" id="c2">
+          <div class="eyebrow"><i></i> 02 — Tu pantalla principal</div>
+          <h2>Inicio</h2>
+          <p>Todo lo importante de un vistazo, apenas entrás:</p>
+          <ul class="plain">
+            <li><strong>Tus puntos acumulados</strong>, en grande</li>
+            <li><strong>Tu ID de cliente</strong> — cuatro caracteres tipo <code>A123</code>.
+              Es lo que tenés que mostrar en caja para que te carguen los puntos de tu compra</li>
+            <li><strong>Tu próxima recompensa</strong>, con una barra que muestra cuánto te falta</li>
+            <li><strong>Recompensas disponibles</strong>, un adelanto del catálogo</li>
+            <li><strong>Encuestas</strong> para sumar puntos extra, cuando hay alguna activa</li>
+          </ul>
+          <div class="note">
+            <b>Mostrá tu ID antes de pagar.</b> Es la forma más rápida de que te sumen los puntos.
+            Si preferís, en tu perfil tenés el mismo dato como código QR.
+          </div>
+        </section>
+
+        <section class="sec" id="c3">
+          <div class="eyebrow"><i></i> 03 — La recompensa</div>
+          <h2>Canjear un premio</h2>
+          <p>
+            En <span class="ui">Recompensas</span> está el catálogo completo. Arriba a la derecha
+            ves tus puntos disponibles.
+          </p>
+          <ol class="steps">
+            <li><strong>Elegí lo que quieras.</strong> Las que todavía no alcanzás muestran una
+              barra con cuántos puntos te faltan.</li>
+            <li><strong>Tocá Canjear.</strong> El botón se activa solo cuando te alcanza.</li>
+            <li><strong>Guardá el código</strong> que aparece — siete caracteres tipo
+              <code>ABC1234</code>.</li>
+            <li><strong>Mostralo en caja</strong> para retirar tu premio.</li>
+          </ol>
+          <div class="note">
+            <b>Si cerraste la pantalla, no lo perdiste.</b> El código queda guardado en tu
+            Historial, en la pestaña de Canjes, hasta que lo uses.
+          </div>
+        </section>
+
+        <section class="sec" id="c4">
+          <div class="eyebrow"><i></i> 04 — Tus movimientos</div>
+          <h2>Historial</h2>
+          <p>Dos pestañas con todo lo que hiciste:</p>
+          <div class="screens">
+            <div class="screen">
+              <h4>Canjes</h4>
+              <p>Cada premio que pediste, con su fecha, su código y si ya lo retiraste o sigue
+                pendiente.</p>
+            </div>
+            <div class="screen">
+              <h4>Puntos</h4>
+              <p>Cada suma y cada resta con su motivo y su fecha. Lo que ganaste en verde, lo
+                que gastaste en rojo.</p>
+            </div>
+          </div>
+          <p>
+            Si alguna vez no te cierran las cuentas, acá está el detalle completo para revisar
+            con el local.
+          </p>
+        </section>
+
+        <section class="sec" id="c5">
+          <div class="eyebrow"><i></i> 05 — Tus datos</div>
+          <h2>Perfil y código QR</h2>
+          <p>
+            Tenés tus datos personales, tus puntos disponibles y tu código QR, que se despliega
+            al tocarlo. Es una alternativa a decir tu ID en voz alta: se lo mostrás al mostrador
+            y listo.
+          </p>
+          <p>
+            Al final de la pantalla está el botón para cerrar sesión.
+          </p>
+        </section>
+
+        <section class="sec" id="c6">
+          <div class="eyebrow"><i></i> 06 — Puntos extra</div>
+          <h2>Encuestas</h2>
+          <p>
+            Cuando el negocio publica una encuesta, te aparece en tu pantalla de inicio con los
+            puntos que otorga. Son cortas: unas pocas preguntas de opción, puntaje o texto libre.
+          </p>
+          <p>
+            Apenas la enviás, los puntos se acreditan solos y ya podés usarlos. Cada encuesta se
+            responde una sola vez, así que después desaparece de tu lista.
+          </p>
+        </section>
+
+        <section class="sec" id="c7">
+          <div class="eyebrow"><i></i> 07 — Consultas</div>
+          <h2>Dudas frecuentes</h2>
+
+          <h3>Compré y no me sumaron los puntos</h3>
+          <p>
+            La carga la hace el local en el momento. Si no la ves, puede que se hayan olvidado de
+            pedirte el ID o que la compra no llegara al monto mínimo. Mostrales tu historial y lo
+            resuelven al toque.
+          </p>
+
+          <h3>¿Los puntos vencen?</h3>
+          <p>
+            No vencen solos. Si el negocio decide algo distinto, te lo va a avisar.
+          </p>
+
+          <h3>Canjeé un premio pero no lo retiré</h3>
+          <p>
+            No se pierde. El canje queda pendiente con su código en tu historial hasta que pases
+            a buscarlo.
+          </p>
+
+          <h3>¿Puedo usar mis puntos en otro local?</h3>
+          <p>
+            No. Los puntos son del negocio donde te registraste. Si otro comercio usa Fidex,
+            necesitás una cuenta aparte allá.
+          </p>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer>
+    <span>Fidex — Sistema de fidelización</span>
+    <span>Manual de uso</span>
+  </footer>
+</div>
+
+<button class="totop" id="totop" type="button" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.switch button[data-part]');
+    var parts = document.querySelectorAll('.part');
+    var tocs = document.querySelectorAll('[data-toc]');
+
+    function show(name) {
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.part === name));
+      });
+      parts.forEach(function (p) {
+        p.classList.toggle('is-on', p.dataset.part === name);
+      });
+      tocs.forEach(function (t) {
+        t.hidden = t.dataset.toc !== name;
+      });
+      spy();
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        show(b.dataset.part);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* ── Selector de tema: claro / automático / oscuro ──── */
+    var themeBtns = document.querySelectorAll('[data-theme-set]');
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.themeSet === mode));
+      });
+      try { localStorage.setItem('fidex-manual-theme', mode); } catch (e) {}
+    }
+    themeBtns.forEach(function (b) {
+      b.addEventListener('click', function () { applyTheme(b.dataset.themeSet); });
+    });
+    var stored = 'auto';
+    try { stored = localStorage.getItem('fidex-manual-theme') || 'auto'; } catch (e) {}
+    applyTheme(stored);
+
+    /* ── Índice: marcar la sección que se está leyendo ──── */
+    var links = document.querySelectorAll('.toc a');
+    function spy() {
+      var best = null, bestTop = Infinity;
+      document.querySelectorAll('.part.is-on .sec').forEach(function (s) {
+        var top = s.getBoundingClientRect().top - 120;
+        if (top <= 0 && Math.abs(top) < bestTop) { bestTop = Math.abs(top); best = s.id; }
+        if (best === null && top > 0 && top < bestTop) { bestTop = top; best = s.id; }
+      });
+      links.forEach(function (a) {
+        a.classList.toggle('is-current', best !== null && a.getAttribute('href') === '#' + best);
+      });
+    }
+
+    /* ── Progreso de lectura + volver arriba ───────────── */
+    var bar = document.getElementById('progress');
+    var totop = document.getElementById('totop');
+    var switchBar = document.getElementById('switch');
+
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var y = window.scrollY;
+      bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+      totop.classList.toggle('is-on', y > 600);
+      switchBar.classList.toggle('is-stuck', switchBar.getBoundingClientRect().top <= 0);
+      spy();
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { onScroll(); ticking = false; });
+    }, { passive: true });
+
+    totop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* Cerrar el índice desplegable al elegir una sección */
+    document.querySelectorAll('.toc-m a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var d = a.closest('details');
+        if (d) d.open = false;
+      });
+    });
+
+    onScroll();
+  })();
+</script>
+
+</body>
+</html>
